@@ -4,10 +4,11 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.screenplay.Actor;
-import net.serenitybdd.screenplay.actions.*;
-import net.serenitybdd.screenplay.ensure.Ensure;
-import net.serenitybdd.screenplay.targets.Target;
+import net.serenitybdd.screenplay.actions.Open;
+import starter.tasks.registration.CheckNewAccountCreated;
+import starter.tasks.registration.DoNotSentRequiredInformation;
 import starter.tasks.registration.RegisterUser;
+import starter.tasks.registration.ShouldSeeAllFieldsAreRequired;
 
 import java.net.URISyntaxException;
 
@@ -30,47 +31,28 @@ public class RegistrationStepDefinitions {
     @When("{actor} sends the required information to sign up")
     public void sendsRequiredInformationToSignUp(Actor actor) throws URISyntaxException {
         actor.attemptsTo(
-            new RegisterUser(name,lastName,age,email,country)
+                new RegisterUser(name, lastName, age, email, country)
         );
     }
 
     @Then("{actor} should have a new account created")
     public void shouldHaveANewAccountCreated(Actor actor) {
         actor.attemptsTo(
-                Switch.toWindowTitled("Summary"),
-                Ensure.that(Target.the("Name element")
-                                .locatedBy("//strong[contains(text(), 'Nombre')]/parent::p")).text()
-                        .containsIgnoringCase(name),
-                Ensure.that(Target.the("lastName element")
-                                .locatedBy("//strong[contains(text(), 'Apellido')]/parent::p")).text()
-                        .containsIgnoringCase(lastName),
-                Ensure.that(Target.the("age element")
-                                .locatedBy("//strong[contains(text(), 'Edad')]/parent::p")).text()
-                        .containsIgnoringCase(age),
-                Ensure.that(Target.the("country element")
-                                .locatedBy("//strong[contains(text(), 'País')]/parent::p")).text()
-                        .containsIgnoringCase(country),
-                Ensure.that(Target.the("email element")
-                                .locatedBy("//strong[contains(text(), 'Correo electrónico')]/parent::p")).text()
-                        .containsIgnoringCase(email)
+                new CheckNewAccountCreated(name, lastName, age, email, country)
         );
     }
 
     @When("{actor} does not send the required information")
     public void doesNotSendTheRequiredInformation(Actor actor) {
         actor.attemptsTo(
-                Enter.theValue(name).into("//input[@id='name']"),
-                Enter.theValue(lastName).into("//input[@id='last-name']"),
-                Click.on("//button[@id='save-btn']")
+                new DoNotSentRequiredInformation(name,lastName)
         );
     }
 
     @Then("{actor} should be told all fields are required")
     public void shouldBeToldAllFieldsAreRequired(Actor actor) {
         actor.attemptsTo(
-            Ensure.that(Target.the("Required field alert")
-                    .locatedBy("//div[@role='alert']")).text()
-                    .contains("Por favor diligencie todos los campos")
+                new ShouldSeeAllFieldsAreRequired()
         );
     }
 

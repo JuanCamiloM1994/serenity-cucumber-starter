@@ -13,5 +13,5 @@ public class RegisterForm {
     public static Target INPUT_MONDAY = Target.the("input monday").locatedBy("//input[@id='monday']");
     public static Target INPUT_PICTURE = Target.the("input picture").locatedBy("//input[@id='picture']");
     public static Target BUTTON_SAVE = Target.the("button save").locatedBy("//button[@id='save-btn']");
-
+    public static Target DIV_ALERT = Target.the("Required field alert").locatedBy("//div[@role='alert']");
 }
