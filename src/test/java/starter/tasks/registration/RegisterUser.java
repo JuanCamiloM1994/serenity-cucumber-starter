@@ -6,7 +6,7 @@ import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
 import net.serenitybdd.screenplay.actions.SelectFromOptions;
 import net.serenitybdd.screenplay.actions.Upload;
-import net.serenitybdd.screenplay.targets.Target;
+import starter.ui.registration.RegisterForm;
 
 import java.net.URISyntaxException;
 
@@ -32,17 +32,16 @@ public class RegisterUser implements Task {
 
         try {
             actor.attemptsTo(
-                    Enter.theValue(name).into("//input[@id='name']"),
-                    Enter.theValue(lastName).into("//input[@id='last-name']"),
-                    Enter.theValue(age).into("//input[@id='age']"),
-                    SelectFromOptions.byVisibleText(country).from("//select[@id='country']"),
-                    Click.on("//input[@id='sex-m']"),
-                    Enter.theValue(email).into("//input[@id='email']"),
-                    Click.on("//input[@id='monday']"),
+                    Enter.theValue(name).into(RegisterForm.INPUT_NAME),
+                    Enter.theValue(lastName).into(RegisterForm.INPUT_LAST_NAME),
+                    Enter.theValue(age).into(RegisterForm.INPUT_AGE),
+                    SelectFromOptions.byVisibleText(country).from(RegisterForm.INPUT_COUNTRY),
+                    Click.on(RegisterForm.INPUT_SEX),
+                    Enter.theValue(email).into(RegisterForm.INPUT_EMAIL),
+                    Click.on(RegisterForm.INPUT_MONDAY),
                     Upload.theClasspathResource("pictures/images.jpg")
-                            .to(Target.the("picture field")
-                                    .locatedBy("//input[@id='picture']")),
-                    Click.on("//button[@id='save-btn']")
+                            .to(RegisterForm.INPUT_PICTURE),
+                    Click.on(RegisterForm.BUTTON_SAVE)
             );
         } catch (URISyntaxException e) {
             throw new RuntimeException(e);
