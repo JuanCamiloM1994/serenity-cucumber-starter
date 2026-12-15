@@ -9,6 +9,7 @@ import starter.tasks.registration.CheckNewAccountCreated;
 import starter.tasks.registration.DoNotSentRequiredInformation;
 import starter.tasks.registration.RegisterUser;
 import starter.tasks.registration.ShouldSeeAllFieldsAreRequired;
+import starter.ui.registration.RegisterPage;
 
 import java.net.URISyntaxException;
 
@@ -25,7 +26,7 @@ public class RegistrationStepDefinitions {
     public void wantsToSignUpInTheApplication(Actor actor) {
 
         actor.attemptsTo(
-                Open.url("http://127.0.0.1:5501/register.html"));
+                Open.browserOn(new RegisterPage()));
     }
 
     @When("{actor} sends the required information to sign up")
