@@ -20,7 +20,7 @@ public class RegistrationStepDefinitions {
     String country = "Colombia";
 
     @Given("{actor} wants to sign up in the application")
-    public void wantsToSignUpInTheApplication(Actor actor){
+    public void wantsToSignUpInTheApplication(Actor actor) {
 
         actor.attemptsTo(
                 Open.url("http://127.0.0.1:5501/register.html"));
@@ -44,7 +44,7 @@ public class RegistrationStepDefinitions {
     }
 
     @Then("{actor} should have a new account created")
-    public void shouldHaveANewAccountCreated(Actor actor){
+    public void shouldHaveANewAccountCreated(Actor actor) {
         actor.attemptsTo(
                 Switch.toWindowTitled("Summary"),
                 Ensure.that(Target.the("Name element")
@@ -62,6 +62,24 @@ public class RegistrationStepDefinitions {
                 Ensure.that(Target.the("email element")
                                 .locatedBy("//strong[contains(text(), 'Correo electrónico')]/parent::p")).text()
                         .containsIgnoringCase(email)
+        );
+    }
+
+    @When("{actor} does not send the required information")
+    public void doesNotSendTheRequiredInformation(Actor actor) {
+        actor.attemptsTo(
+                Enter.theValue(name).into("//input[@id='name']"),
+                Enter.theValue(lastName).into("//input[@id='last-name']"),
+                Click.on("//button[@id='save-btn']")
+        );
+    }
+
+    @Then("{actor} should be told all fields are required")
+    public void shouldBeToldAllFieldsAreRequired(Actor actor) {
+        actor.attemptsTo(
+            Ensure.that(Target.the("Required field alert")
+                    .locatedBy("//div[@role='alert']")).text()
+                    .contains("Por favor diligencie todos los campos")
         );
     }
 
