@@ -1,5 +1,6 @@
 package starter.stepdefinitions;
 
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -11,16 +12,15 @@ import starter.tasks.registration.RegisterUser;
 import starter.tasks.registration.ShouldSeeAllFieldsAreRequired;
 import starter.ui.registration.RegisterPage;
 
-import java.net.URISyntaxException;
-
+import java.util.List;
 
 public class RegistrationStepDefinitions {
 
-    String name = "Juan";
-    String lastName = "Martinez";
-    String age = "26";
-    String email = "Juan@test.com";
-    String country = "Colombia";
+    String name = "";
+    String lastName = "";
+    String age = "";
+    String email = "";
+    String country = "";
 
     @Given("{actor} wants to sign up in the application")
     public void wantsToSignUpInTheApplication(Actor actor) {
@@ -30,7 +30,18 @@ public class RegistrationStepDefinitions {
     }
 
     @When("{actor} sends the required information to sign up")
-    public void sendsRequiredInformationToSignUp(Actor actor) throws URISyntaxException {
+    public void sendsRequiredInformationToSignUp(Actor actor, DataTable userInfo) {
+
+        List<List<String>> rows = userInfo.asLists(String.class);
+
+        for(List<String> columns : rows) {
+            name = columns.get(0);
+            lastName = columns.get(1);
+            age = columns.get(2);
+            email = columns.get(3);
+            country = columns.get(4);
+        }
+
         actor.attemptsTo(
                 new RegisterUser(name, lastName, age, email, country)
         );
@@ -46,7 +57,7 @@ public class RegistrationStepDefinitions {
     @When("{actor} does not send the required information")
     public void doesNotSendTheRequiredInformation(Actor actor) {
         actor.attemptsTo(
-                new DoNotSentRequiredInformation(name,lastName)
+                new DoNotSentRequiredInformation(name, lastName)
         );
     }
 
