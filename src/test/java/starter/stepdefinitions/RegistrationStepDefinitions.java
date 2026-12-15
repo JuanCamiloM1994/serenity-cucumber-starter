@@ -7,6 +7,7 @@ import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.actions.*;
 import net.serenitybdd.screenplay.ensure.Ensure;
 import net.serenitybdd.screenplay.targets.Target;
+import starter.tasks.registration.RegisterUser;
 
 import java.net.URISyntaxException;
 
@@ -29,17 +30,7 @@ public class RegistrationStepDefinitions {
     @When("{actor} sends the required information to sign up")
     public void sendsRequiredInformationToSignUp(Actor actor) throws URISyntaxException {
         actor.attemptsTo(
-                Enter.theValue(name).into("//input[@id='name']"),
-                Enter.theValue(lastName).into("//input[@id='last-name']"),
-                Enter.theValue(age).into("//input[@id='age']"),
-                SelectFromOptions.byVisibleText(country).from("//select[@id='country']"),
-                Click.on("//input[@id='sex-m']"),
-                Enter.theValue(email).into("//input[@id='email']"),
-                Click.on("//input[@id='monday']"),
-                Upload.theClasspathResource("pictures/images.jpg")
-                        .to(Target.the("picture field")
-                                .locatedBy("//input[@id='picture']")),
-                Click.on("//button[@id='save-btn']")
+            new RegisterUser(name,lastName,age,email,country)
         );
     }
 
